@@ -1,0 +1,93 @@
+/* v7 motion and visual layer (Nov 30, 2026). Same colours: charcoal, ivory,
+   brass. Motion explains a step or a result; everything is static when the
+   visitor prefers reduced motion. */
+
+/* Hero: 11:11 clock badge on the portrait */
+.v-m-hero .v-hero-photo { overflow: visible; }
+.v-m-clock { position: absolute; left: -64px; bottom: -48px; width: clamp(150px, 15vw, 210px); height: auto; color: var(--v-brass-ink); z-index: 2; filter: drop-shadow(0 18px 30px rgba(28,31,34,.18)); }
+.v-m-clock-face { fill: var(--v-paper, #f6f3ec); }
+.v-m-clock-txt { font: 500 15px var(--v-mono); letter-spacing: .14em; fill: currentColor; }
+.v-m-hero .v-b-caption { left: auto; right: 14px; }
+@media (max-width: 960px) { .v-m-clock { left: auto; right: -8px; bottom: -40px; width: 130px; } .v-m-hero .v-b-caption { right: auto; left: 14px; } }
+
+/* Abstract gold arches on the dark bands */
+.v-b-empathy, .v-cta { position: relative; overflow: hidden; }
+.v-b-empathy > .v-wrap, .v-cta > .v-wrap { position: relative; z-index: 1; }
+.v-m-arches { position: absolute; right: -4%; bottom: 0; height: 100%; width: min(56%, 720px); color: var(--v-brass); opacity: .35; pointer-events: none; }
+.v-m-arches path { stroke-width: 1; }
+.v-m-arches--cta { right: auto; left: -8%; opacity: .18; transform: scaleX(-1); }
+@media (max-width: 760px) { .v-m-arches { width: 90%; opacity: .16; } }
+
+/* Progress line through the five steps */
+.v-m-track { height: 2px; background: var(--v-rule); margin: 0 0 -2px; position: relative; z-index: 1; }
+.v-m-track span { display: block; height: 100%; background: var(--v-brass-ink); transform-origin: left; transform: scaleX(var(--p, 1)); }
+@media (max-width: 560px) { .v-m-track { display: none; } }
+
+/* Sale-ready meter */
+.v-m-meter { height: 6px; border-radius: 3px; background: var(--v-rule); margin: 0 0 14px; overflow: hidden; }
+.v-m-meter span { display: block; height: 100%; width: 0; background: var(--v-brass-ink); transition: width .5s var(--v-ease); }
+
+/* Buttons: arrow nudge */
+.v-btn svg { transition: transform .3s var(--v-ease); }
+.v-btn:hover svg, .v-btn:focus-visible svg { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .v-m-clock .v-m-h, .v-m-clock .v-m-mn { transform-origin: 100px 100px; animation: v-m-sweep 2.2s cubic-bezier(.2,.7,.15,1) .3s both; }
+  .v-m-clock .v-m-h { animation-name: v-m-sweep-h; }
+  @keyframes v-m-sweep { from { transform: rotate(-426deg); } to { transform: none; } }
+  @keyframes v-m-sweep-h { from { transform: rotate(-36deg); } to { transform: none; } }
+  .v-m-clock { animation: v-m-pop .9s var(--v-ease) .1s both; }
+  @keyframes v-m-pop { from { opacity: 0; transform: scale(.85) rotate(-8deg); } to { opacity: 1; transform: none; } }
+
+  /* Arches draw in */
+  .js .v-m-arches path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--v-ease); transition-delay: calc(var(--i) * .09s); }
+  .js .is-lit .v-m-arches path { stroke-dashoffset: 0; }
+
+  /* Photos unveil with a wipe and settle */
+  .js .v-m-unveil { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1); }
+  .js .v-m-unveil img { transform: scale(1.12); transition: transform 1.6s var(--v-ease); }
+  .js .v-m-unveil.is-in { clip-path: inset(0 0 0 0); }
+  .js .v-m-unveil.is-in img { transform: scale(1.02) translateY(var(--py, 0px)); }
+
+  /* Step clocks tick forward when the steps arrive */
+  .js .v-b-chapters .v-clockmark .h, .js .v-b-chapters .v-clockmark .m { transform-origin: 20px 20px; transition: transform 1.2s var(--v-ease); }
+  .js .v-b-chapters:not(.is-in) .v-clockmark .m { transform: rotate(-180deg); }
+  .js .v-b-chapters:not(.is-in) .v-clockmark .h { transform: rotate(-30deg); }
+}
+
+/* ---- Home v7: one orchestrated moment, quiet sections ---- */
+/* Generic fade-up is off on the home page: content is simply there. */
+.js .v-home7 [data-reveal] { opacity: 1; transform: none; transition: none; }
+
+/* Hero headline: oversized, two lines, no single-word accent */
+.v-home7 .v-hero--photo .v-m-head { font-size: clamp(50px, 6.2vw, 92px); line-height: .94; letter-spacing: -.02em; margin: 0; }
+.v-home7 .v-m-ln { display: block; overflow: hidden; padding-bottom: .06em; white-space: nowrap; }
+.v-home7 .v-m-ln > span { display: block; }
+.v-home7 .v-b-promise { margin-top: 22px; }
+
+/* Empathy band: two lines of large type that move with the scroll */
+.v-b-empathy { padding-top: clamp(40px, 6vw, 72px); }
+.v-m-row { overflow: hidden; white-space: nowrap; font-family: var(--v-serif, "Cormorant Garamond", Georgia, serif); font-weight: 500; line-height: 1.1; color: var(--v-on-dark); }
+.v-m-row--a { font-size: clamp(44px, 7vw, 104px); }
+.v-m-row--b { font-size: clamp(30px, 4.4vw, 64px); color: var(--v-brass); font-style: italic; margin-bottom: clamp(28px, 4vw, 56px); }
+.v-m-row-in { display: inline-flex; align-items: center; gap: .35em; transform: translate3d(var(--x, 0px), 0, 0); will-change: transform; }
+.v-m-sep { width: .5em; height: .5em; color: var(--v-brass); flex: none; }
+.v-m-row--b .v-m-sep { color: var(--v-on-dark-muted); }
+.v-home7 .v-b-empathy-line { font-size: clamp(22px, 2.2vw, 30px); max-width: 34ch; line-height: 1.3; }
+.v-home7 .v-b-empathy-after { margin-top: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The one load moment: headline lines slide up out of their masks, then the clock sets to 11:11 */
+  .js .v-home7 .v-m-ln > span { transform: translateY(105%); animation: v-m-up 1s cubic-bezier(.2,.75,.15,1) forwards; animation-delay: calc(.12s + var(--w) * .14s); }
+  @keyframes v-m-up { to { transform: none; } }
+  .js .v-home7 .v-b-promise, .js .v-home7 .v-hero-copy .v-lead, .js .v-home7 .v-hero-actions, .js .v-home7 .v-b-phone { opacity: 0; animation: v-m-fade .8s ease .55s forwards; }
+  @keyframes v-m-fade { to { opacity: 1; } }
+
+  /* Section transition: the dark band opens from an inset card to full width as it arrives */
+  .js .v-b-empathy[data-band] { clip-path: inset(0 var(--ins, 0px) round var(--rad, 0px)); }
+
+  /* Cards answer the pointer: photo eases in on hover */
+  .v-m-compact .v-b-stop-img img { transition: transform .7s var(--v-ease); }
+  .v-m-compact .v-b-stop:hover .v-b-stop-img img { transform: scale(1.05); }
+}
+@media (max-width: 960px) { .v-m-hero .v-b-caption { top: 14px; bottom: auto; } }

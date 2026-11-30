@@ -1,0 +1,27 @@
+/* v7 UX pass (Nov 30, 2026): shorter page, obvious booking on phones. */
+
+/* Phones: keep a small Book button in the header next to the menu */
+@media (max-width: 960px) {
+  .v-header .v-btn.v-btn--sm { display: inline-flex; min-height: 38px; padding: 0 14px; font-size: 14px; margin-left: auto; margin-right: 10px; }
+}
+
+/* Who I help: compact 2 x 2 grid instead of four full-height sections */
+.v-m-compact .v-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
+.v-m-compact .v-head, .v-m-compact .v-partner-line { grid-column: 1 / -1; }
+.v-m-compact .v-b-stop { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px; min-height: 0; padding: 0; border: 1px solid var(--v-rule); border-radius: 6px; background: var(--v-card, #fff); overflow: hidden; align-items: stretch; }
+.v-m-compact .v-b-stop:nth-of-type(even) .v-b-stop-img { order: 0; }
+.v-m-compact .v-b-stop-img { aspect-ratio: auto; height: 100%; min-height: 220px; max-height: none; border-radius: 0; }
+.v-m-compact .v-b-stop-copy { padding: 22px 22px 22px 0; display: flex; flex-direction: column; }
+.v-m-compact .v-b-stop-title { font-size: clamp(26px, 2.4vw, 34px); }
+.v-m-compact .v-b-stop-ch { margin: 6px 0 10px; font-size: 12px; }
+.v-m-compact .v-b-stop-copy > p:not(.v-b-stop-ch) { font-size: 16px; margin: 0 0 14px; }
+.v-m-compact .v-b-stop-copy .v-link { margin-top: auto; align-self: flex-start; }
+@media (max-width: 900px) { .v-m-compact .v-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .v-m-compact .v-b-stop { grid-template-columns: 1fr; }
+  .v-m-compact .v-b-stop-img { min-height: 0; aspect-ratio: 16 / 9; }
+  .v-m-compact .v-b-stop-copy { padding: 0 18px 20px; }
+}
+
+/* Depth cards are shorter now; keep their bottoms aligned */
+.v-b-tier .v-checks { margin-bottom: 14px; }
