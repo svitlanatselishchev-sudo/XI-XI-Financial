@@ -401,3 +401,9 @@ html .v-ivory .v-kicker { letter-spacing: 0; font-size: 14px; }
 .v-footer h2 { font-family: var(--v-sans); text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
 .v-scopebar .v-langs, html .v-cal-fallback { font-family: var(--v-sans); letter-spacing: 0; }
 .v-depth-card .v-months small { font-family: var(--v-sans); }
+
+/* Services: Payout Tie-Out photo beside the heading */
+.v-head-photo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: clamp(32px, 5vw, 72px); align-items: end; margin-bottom: clamp(36px, 5vw, 56px); }
+.v-head-photo .v-head { margin-bottom: 0; }
+.v-photo--seller img { aspect-ratio: 4 / 5; object-position: 50% 60%; }
+@media (max-width: 900px) { .v-head-photo { grid-template-columns: 1fr; } .v-photo--seller { max-width: 420px; } .v-photo--seller img { aspect-ratio: 4 / 3; } }

@@ -509,3 +509,19 @@ html.lenis, html.lenis body { height: auto; }
   .s-photo--end img { object-position: 78% 50%; }
 }
 @media (prefers-reduced-motion: reduce) { .s-photo--state img { transform: scale(-1, 1); } }
+
+/* Pass 4 photos: kintsugi statement, backlog banner, key folder, padlock */
+.s-photo--state img { object-position: 60% 50%; }
+.s-photo--state::after { background: linear-gradient(90deg, rgba(15,16,17,.74) 0%, rgba(15,16,17,.4) 50%, rgba(15,16,17,.08) 100%); }
+.s-catch-photo { margin: 0 0 var(--k-gap); border-radius: var(--k-r2); overflow: hidden; aspect-ratio: 16 / 6; background: var(--k-ink); }
+.s-catch-photo picture, .s-catch-photo img { display: block; width: 100%; height: 100%; }
+.s-catch-photo img { object-fit: cover; object-position: 50% 62%; }
+.s-photo--depths img { object-position: 50% 50%; transform: scale(-1, 1); }
+.s-photo--depths::after { background: linear-gradient(90deg, rgba(28,31,34,.93) 0%, rgba(28,31,34,.72) 42%, rgba(28,31,34,.35) 100%); }
+.s-firms-photo { aspect-ratio: 3 / 2; border: 1px solid var(--k-line); }
+.s-firms-photo img { object-position: 35% 60%; }
+@media (max-width: 900px) {
+  .s-photo--state::after { background: rgba(15,16,17,.58); }
+  .s-catch-photo { aspect-ratio: 3 / 2; }
+  .s-photo--depths::after { background: rgba(28,31,34,.84); }
+}
