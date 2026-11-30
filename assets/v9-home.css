@@ -462,3 +462,50 @@ html.lenis, html.lenis body { height: auto; }
   .s-tab { width: auto; min-width: 118px; }
   .s-tab-t { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; font-size: 14px; }
 }
+
+/* ---------- Photography (Nov 30, pass 3): Lana's five desk photographs ---------- */
+.s-photo { position: absolute; inset: 0; z-index: -2; background: var(--k-ink); pointer-events: none; overflow: hidden; }
+.s-photo picture, .s-photo img { display: block; width: 100%; height: 100%; }
+.s-photo img { object-fit: cover; }
+.s-photo::after { content: ""; position: absolute; inset: 0; }
+
+/* Statement: the paper backlog, mirrored so the stack sits away from the words */
+.s-photo--state img { object-position: 50% 60%; transform: scale(-1, 1) scale(calc(1.08 - var(--p, 1) * .08)); }
+.s-photo--state::after { background: linear-gradient(90deg, rgba(15,16,17,.93) 0%, rgba(15,16,17,.78) 42%, rgba(15,16,17,.38) 100%), linear-gradient(0deg, rgba(15,16,17,.55), rgba(15,16,17,0) 40%); }
+
+/* When owners call me: the cafe counter and card terminal */
+.s-calls { padding: clamp(40px, 5vw, 70px) var(--k-gap) 0; }
+.s-calls-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--k-r); color: var(--k-ivory); background: var(--k-ink); min-height: clamp(400px, 38vw, 540px); padding: clamp(40px, 5.5vw, 80px) 0 clamp(24px, 2.6vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.s-calls-card .s-calls-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 0; }
+.s-calls-card .s-calls-title { color: var(--k-ivory); font-size: clamp(34px, 4.2vw, 64px); }
+.s-calls-card .s-calls-note { color: var(--k-gold-2); }
+.s-photo--calls img { object-position: 60% 75%; transform: scale(-1, 1); }
+.s-photo--calls::after { background: linear-gradient(90deg, rgba(15,16,17,.86) 0%, rgba(15,16,17,.5) 48%, rgba(15,16,17,.18) 100%), linear-gradient(0deg, rgba(15,16,17,.72) 0%, rgba(15,16,17,0) 42%); }
+
+/* Sale-Ready Books: a pen resting on a statement */
+.s-photo--depths img { object-position: 50% 45%; }
+.s-photo--depths::after { background: linear-gradient(90deg, rgba(28,31,34,.95) 0%, rgba(28,31,34,.84) 40%, rgba(28,31,34,.5) 100%); }
+
+/* For accounting firms: the long-hours notebook */
+.s-firms-photo { margin: clamp(32px, 3.4vw, 48px) 0 0; border-radius: var(--k-r2); overflow: hidden; aspect-ratio: 5 / 4; background: var(--k-ink); }
+.s-firms-photo picture, .s-firms-photo img { display: block; width: 100%; height: 100%; }
+.s-firms-photo img { object-fit: cover; object-position: 50% 30%; }
+
+/* Closing: one clean sheet on an empty desk. The desk edge sits just above the buttons. */
+.s-end-card { background: var(--k-ink); }
+.s-end-top { position: relative; isolation: isolate; padding-bottom: 8px; --eh: max(calc((100vw - 2 * var(--k-gap)) * .5), 520px); }
+.s-photo--end { top: auto; right: auto; left: 50%; width: calc(100vw - 2 * var(--k-gap)); height: var(--eh); bottom: calc(var(--eh) * -.58 + 64px); transform: translateX(-50%); z-index: -1; background: none; }
+.s-photo--end img { object-position: 86% 50%; }
+.s-photo--end::after { background: linear-gradient(180deg, var(--k-ink) 0%, rgba(15,16,17,0) 18%), radial-gradient(60% 55% at 50% 30%, rgba(15,16,17,.55) 0%, rgba(15,16,17,.15) 100%), linear-gradient(0deg, var(--k-ink) 0%, rgba(15,16,17,0) 42%); }
+
+@media (max-width: 900px) {
+  .s-photo--state::after { background: rgba(15,16,17,.8); }
+  .s-photo--depths::after { background: rgba(28,31,34,.88); }
+  .s-firms-photo { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+  .s-calls-card { min-height: 0; padding-top: 48px; gap: 120px; }
+  .s-photo--calls::after { background: linear-gradient(180deg, rgba(15,16,17,.82) 0%, rgba(15,16,17,.4) 55%, rgba(15,16,17,.75) 100%); }
+  .s-photo--end img { object-position: 78% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .s-photo--state img { transform: scale(-1, 1); } }
