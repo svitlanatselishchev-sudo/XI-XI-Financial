@@ -1,0 +1,106 @@
+/* v6 home rebuild (Nov 30, 2026) from the 11:11 website design brief:
+   hero promise, empathy line, who-it's-for stops, numbered chapters,
+   three depths (no prices), sale-ready check, proof strip, booking dock on
+   every screen. Loads after v5-cro.css; uses the v2/v4 tokens. */
+
+/* 11:11 clock mark motif */
+.v-clockmark { width: 22px; height: 22px; vertical-align: -6px; margin-right: 8px; color: var(--v-brass-ink); flex: none; }
+.v-kicker .v-clockmark { width: 18px; height: 18px; vertical-align: -4px; }
+.v-clockmark--spin .h, .v-clockmark--spin .m { transform-origin: 20px 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .v-clockmark--spin .m { animation: v-min 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  .v-clockmark--spin .h { animation: v-hour 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes v-min { from { transform: rotate(-66deg); } to { transform: none; } }
+  @keyframes v-hour { from { transform: rotate(-35deg); } to { transform: none; } }
+}
+
+/* Hero */
+.v-b-promise { font-family: var(--v-serif, "Cormorant Garamond", Georgia, serif); font-style: italic; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; color: var(--v-ink); margin: 14px 0 0; }
+.v-b-phone { margin: 14px 0 0; font: 400 13px/1.6 var(--v-mono); color: var(--v-muted); }
+.v-b-phone a { color: var(--v-ink); text-underline-offset: 3px; }
+.v-hero-photo { position: relative; }
+.v-b-caption { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; background: rgba(28,31,34,.82); color: #f4f1ea; font: 400 11px/1.4 var(--v-mono); letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; }
+.v-b-caption b { display: block; font: 500 14px/1.3 var(--v-sans); letter-spacing: 0; text-transform: none; }
+
+/* Empathy line */
+.v-b-empathy { background: var(--v-char); color: var(--v-on-dark); padding: clamp(56px, 8vw, 112px) 0; }
+.v-b-empathy-line { font-family: var(--v-serif, "Cormorant Garamond", Georgia, serif); font-weight: 500; font-size: clamp(30px, 4.2vw, 58px); line-height: 1.12; max-width: 20ch; margin: 0; color: var(--v-on-dark); }
+.v-b-empathy-line em { color: var(--v-brass); }
+.v-b-empathy-after { margin: 24px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.6; color: var(--v-on-dark-muted); }
+
+/* Shared */
+.v-b-num { font: 500 12px/1.4 var(--v-mono); letter-spacing: .12em; color: var(--v-brass-ink); margin: 0 0 10px; }
+.v-b-section-cta { margin-top: clamp(28px, 4vw, 44px); }
+
+/* Who it's for: one large stop per client type */
+.v-b-stop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; min-height: min(78vh, 640px); padding: clamp(28px, 4vw, 48px) 0; border-top: 1px solid var(--v-rule); }
+.v-b-stop:nth-of-type(even) .v-b-stop-img { order: 2; }
+.v-b-stop-img { margin: 0; aspect-ratio: 4 / 5; max-height: 560px; overflow: hidden; border-radius: 6px; }
+.v-b-stop-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-b-stop-title { font-family: var(--v-serif, "Cormorant Garamond", Georgia, serif); font-weight: 500; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; margin: 0; color: var(--v-ink); }
+.v-b-stop-ch { font: 400 13px/1.6 var(--v-mono); letter-spacing: .04em; color: var(--v-muted); margin: 10px 0 18px; text-transform: uppercase; }
+.v-b-stop-copy > p:not(.v-b-num):not(.v-b-stop-ch) { font-size: 18px; line-height: 1.6; color: var(--v-text); max-width: 46ch; }
+.v-b-stop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+@media (max-width: 820px) {
+  .v-b-stop { grid-template-columns: 1fr; min-height: 0; }
+  .v-b-stop:nth-of-type(even) .v-b-stop-img { order: 0; }
+  .v-b-stop-img { aspect-ratio: 4 / 3; }
+}
+
+/* How it works: five numbered chapters */
+.v-b-chapters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--v-rule); }
+.v-b-chapter { padding: 24px 20px 8px 0; margin-right: 20px; border-right: 1px solid var(--v-rule); }
+.v-b-chapter:last-child { border-right: 0; margin-right: 0; }
+.v-b-chapter-head { display: flex; align-items: center; gap: 10px; }
+.v-b-chapter-head .v-clockmark { width: 30px; height: 30px; margin: 0; }
+.v-b-chapter-head .v-b-num { margin: 0; font-size: 13px; }
+.v-b-chapter-meta { font: 400 12px/1.5 var(--v-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--v-muted); margin: 14px 0 4px; }
+.v-b-chapter h3 { font-family: var(--v-serif, "Cormorant Garamond", Georgia, serif); font-weight: 500; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; margin: 0 0 8px; color: var(--v-ink); }
+.v-b-chapter p:last-child { font-size: 15px; line-height: 1.55; color: var(--v-muted); margin: 0; }
+@media (max-width: 1000px) { .v-b-chapters { grid-template-columns: 1fr 1fr; } .v-b-chapter:nth-child(2n) { border-right: 0; margin-right: 0; } }
+@media (max-width: 560px) { .v-b-chapters { grid-template-columns: 1fr; } .v-b-chapter { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--v-rule); padding: 20px 0 16px; } }
+
+/* Three depths (no prices) */
+.v-b-tier-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.v-b-tier { background: var(--v-card, #fff); border: 1px solid var(--v-rule); border-radius: 6px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; }
+.v-b-tier--mid { background: var(--v-char); color: var(--v-on-dark); border-color: var(--v-char); }
+.v-b-tier--mid .v-kicker, .v-b-tier--mid .v-b-tier-months small, .v-b-tier--mid .v-b-tier-time { color: var(--v-on-dark-muted); }
+.v-b-tier--mid .v-checks li { color: var(--v-on-dark); }
+.v-b-tier-months { font-family: var(--v-serif, "Cormorant Garamond", Georgia, serif); font-variant-numeric: lining-nums; font-size: clamp(64px, 7vw, 96px); line-height: 1; margin: 6px 0 18px; }
+.v-b-check-score { font-variant-numeric: lining-nums; }
+.v-b-tier-months small { display: block; font: 400 13px/1.5 var(--v-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--v-muted); margin-top: 6px; }
+.v-b-tier .v-checks { margin: 0 0 18px; }
+.v-b-tier-time { font-size: 14px; line-height: 1.5; color: var(--v-muted); margin: auto 0 6px; }
+.v-b-tier-fee { font: 500 13px/1.5 var(--v-mono); letter-spacing: .04em; color: var(--v-brass-ink); margin: 0; }
+.v-b-tier--mid .v-b-tier-fee { color: var(--v-brass); }
+.v-b-also { margin: 22px 0 0; font-size: 16px; color: var(--v-muted); }
+.v-b-also a { color: var(--v-ink); text-underline-offset: 4px; }
+@media (max-width: 860px) { .v-b-tier-row { grid-template-columns: 1fr; } }
+
+/* Sale-ready check (runs in the browser only; nothing is sent) */
+.v-b-check-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.v-b-check-box { background: var(--v-card, #fff); border: 1px solid var(--v-rule); border-radius: 6px; padding: clamp(18px, 2.4vw, 28px); }
+.v-b-check-list { list-style: none; margin: 0; padding: 0; }
+.v-b-check-list li + li { border-top: 1px solid var(--v-rule); }
+.v-b-check-list label { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; cursor: pointer; font-size: 16px; line-height: 1.5; color: var(--v-text); }
+.v-b-check-list input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--v-brass-ink); }
+.v-b-check-result { margin-top: 16px; padding-top: 20px; border-top: 2px solid var(--v-ink); }
+.v-b-check-score { font-family: var(--v-serif, "Cormorant Garamond", Georgia, serif); font-size: 40px; line-height: 1; margin: 0 0 8px; color: var(--v-ink); }
+.v-b-check-result [data-verdict] { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: var(--v-text); }
+@media (max-width: 860px) { .v-b-check-grid { grid-template-columns: 1fr; } }
+
+/* Proof strip */
+.v-b-creds { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 20px; }
+.v-b-creds li { font-size: 14px; line-height: 1.45; color: var(--v-muted); border-top: 1px solid var(--v-rule); padding-top: 10px; }
+.v-b-creds b { display: block; font-weight: 600; color: var(--v-ink); font-size: 15px; }
+.v-b-proof-links { display: flex; gap: 22px; flex-wrap: wrap; }
+
+/* Booking dock on every screen (was phones only) */
+@media (min-width: 761px) {
+  .v-dock { display: flex; position: fixed; right: 20px; bottom: 20px; left: auto; z-index: 45; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 999px; background: var(--v-char); color: var(--v-alab); box-shadow: 0 18px 40px rgba(28,31,34,.3); transform: translateY(160%); transition: transform .4s var(--v-ease); }
+  .v-dock.is-on { transform: none; }
+  .v-dock p { font-size: 14px; line-height: 1.25; }
+  .v-dock p span { display: block; color: var(--v-on-dark-muted); font-size: 12px; }
+  .v-dock .v-btn { min-height: 40px; padding: 0 18px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .v-dock { transition: none; } }
