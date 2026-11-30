@@ -394,3 +394,10 @@ a.v-card:hover, .v-card--lift:hover { transform: translateY(-5px); box-shadow: 0
 
 /* Nov 30, 2026: on phones the top bar keeps only the required line; the full scope sits in the footer */
 @media (max-width: 640px) { .v-scope-more { display: none; } }
+
+/* Plain labels sitewide (Nov 30): sentence case, no monospaced capitals */
+.v-kicker, .v-step .v-meta, .v-card .v-tag { font-family: var(--v-sans); text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 14px; }
+html .v-ivory .v-kicker { letter-spacing: 0; font-size: 14px; }
+.v-footer h2 { font-family: var(--v-sans); text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+.v-scopebar .v-langs, html .v-cal-fallback { font-family: var(--v-sans); letter-spacing: 0; }
+.v-depth-card .v-months small { font-family: var(--v-sans); }

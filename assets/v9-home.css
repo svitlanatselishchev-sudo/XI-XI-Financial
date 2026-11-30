@@ -11,9 +11,9 @@
   background: var(--k-ivory); overflow-x: clip;
 }
 .v-home9 main { display: block; }
-.v-home9 .s-h2 { font-family: var(--v-serif); font-weight: 500; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.02em; margin: 0; font-variant-numeric: lining-nums; text-wrap: balance; }
+.v-home9 .s-h2 { font-family: var(--v-serif); font-weight: 500; font-size: clamp(38px, 4.6vw, 66px); line-height: 1; letter-spacing: -.02em; margin: 0; font-variant-numeric: lining-nums; text-wrap: balance; }
 .v-home9 .s-sub { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.55; color: var(--k-muted); max-width: 52ch; margin: 18px 0 0; }
-.v-home9 .s-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 60px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.v-home9 .s-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 60px; align-items: end; margin-bottom: clamp(28px, 3.4vw, 48px); }
 .v-home9 .s-head .s-sub { margin: 0; justify-self: end; }
 @media (max-width: 900px) { .v-home9 .s-head { grid-template-columns: 1fr; } .v-home9 .s-head .s-sub { justify-self: start; } }
 
@@ -91,7 +91,7 @@
 @media (max-width: 760px) { .s-paths-grid { grid-template-columns: 1fr; } .s-path-t { padding-right: 56px; } }
 
 /* ---------- Statement (pinned, words light up with scroll) ---------- */
-.s-state { position: relative; height: 210vh; margin-top: var(--k-gap); }
+.s-state { position: relative; height: 170vh; margin-top: var(--k-gap); }
 .s-state-stage { position: sticky; top: var(--k-gap); height: calc(100vh - var(--k-gap) * 2); border-radius: var(--k-r); background: var(--k-char); color: var(--k-ivory); display: grid; align-items: center; overflow: hidden; isolation: isolate; }
 .s-state-stage::before { content: ""; position: absolute; left: 70%; top: 55%; width: 90vmax; height: 90vmax; transform: translate(-50%, -50%) scale(calc(.6 + var(--p, 1) * .5)); background: radial-gradient(closest-side, rgba(217,184,108,.14), rgba(217,184,108,0) 70%); z-index: -1; pointer-events: none; }
 .s-state-line { font-family: var(--v-serif); font-weight: 500; font-size: clamp(38px, 5.8vw, 88px); line-height: 1.04; letter-spacing: -.02em; margin: 0; max-width: 19ch; text-wrap: balance; }
@@ -99,12 +99,12 @@
 .s-state-after { max-width: 50ch; margin: clamp(24px, 3vw, 40px) 0 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--k-on-dark); }
 
 /* ---------- Services: four cards, each with a small working-paper illustration ---------- */
-.s-svc { padding: clamp(90px, 11vw, 150px) 0 clamp(40px, 5vw, 70px); }
+.s-svc { padding: clamp(64px, 8vw, 112px) 0 clamp(32px, 4vw, 56px); }
 .s-bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--k-gap); }
 .s-bento-card { grid-column: span 6; }
 .s-bento-card:nth-child(1), .s-bento-card:nth-child(4) { grid-column: span 7; }
 .s-bento-card:nth-child(2), .s-bento-card:nth-child(3) { grid-column: span 5; }
-.s-bento-card a { position: relative; height: 100%; min-height: clamp(400px, 34vw, 480px); display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--k-r2); background: var(--k-card); border: 1px solid var(--k-line); color: var(--k-char); text-decoration: none; overflow: hidden; isolation: isolate; transition: transform .6s var(--k-ease), box-shadow .6s var(--k-ease), border-color .3s ease; }
+.s-bento-card a { position: relative; height: 100%; min-height: clamp(380px, 31vw, 440px); display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--k-r2); background: var(--k-card); border: 1px solid var(--k-line); color: var(--k-char); text-decoration: none; overflow: hidden; isolation: isolate; transition: transform .6s var(--k-ease), box-shadow .6s var(--k-ease), border-color .3s ease; }
 .s-bento-card a:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(28,31,34,.1); border-color: var(--k-brass-soft); }
 .s-card--catch a { background: var(--k-char); color: var(--k-ivory); border-color: var(--k-char); }
 .s-card--catch a::before { content: ""; position: absolute; right: -20%; top: -40%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(217,184,108,.16), rgba(217,184,108,0)); z-index: -1; }
@@ -172,7 +172,7 @@
 .s-marquee-row[aria-hidden="true"] { display: none; }
 
 /* ---------- Catch-up: what I need, what you get, how pricing works ---------- */
-.s-catch { padding: clamp(90px, 11vw, 150px) 0 clamp(90px, 11vw, 150px); }
+.s-catch { padding: clamp(64px, 8vw, 112px) 0; }
 .s-eyebrow { margin: 0 0 16px; font: 500 12px/1.4 var(--v-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--k-brass-ink); }
 .s-catch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-gap); }
 .s-catch-card { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--k-r2); background: var(--k-card); border: 1px solid var(--k-line); }
@@ -222,7 +222,7 @@
 .s-fc-badge svg { width: 13px; height: 13px; }
 
 /* ---------- Process: self-advancing step player ---------- */
-.s-process { padding: 0 0 clamp(90px, 11vw, 150px); }
+.s-process { padding: 0 0 clamp(64px, 8vw, 112px); }
 .s-tabs { list-style: none; margin: 0 0 var(--k-gap); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--k-gap); }
 .s-tab { width: 100%; display: grid; gap: 14px; text-align: left; padding: 0 0 4px; background: none; border: 0; color: var(--k-muted); cursor: pointer; font: inherit; }
 .s-tab-bar { display: block; height: 3px; border-radius: 3px; background: var(--k-line); overflow: hidden; }
@@ -252,7 +252,7 @@
 }
 
 /* ---------- Depths: selector + meter ---------- */
-.s-depths-card { background: var(--k-char); padding: clamp(70px, 9vw, 130px) 0; }
+.s-depths-card { background: var(--k-char); padding: clamp(56px, 7vw, 104px) 0; }
 .s-depths-card::before { content: ""; position: absolute; right: -10%; top: -30%; width: 70vmax; height: 70vmax; background: radial-gradient(closest-side, rgba(217,184,108,.12), rgba(217,184,108,0) 70%); z-index: -1; }
 .s-depths-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
 .s-depths .s-sub { color: var(--k-on-dark); }
@@ -276,7 +276,7 @@
 
 
 /* ---------- For accounting firms ---------- */
-.s-firms { padding: clamp(90px, 11vw, 150px) 0 0; }
+.s-firms { padding: clamp(64px, 8vw, 112px) 0 0; }
 .s-firms-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); align-items: start; }
 .s-actions--l { justify-content: flex-start; align-items: center; gap: 14px 24px; }
 .v-home9 .s-btn-dark { background: var(--k-char); color: var(--k-ivory); border-color: var(--k-char); }
@@ -291,7 +291,7 @@
 @media (max-width: 520px) { .s-firms-list li { grid-template-columns: 1fr; gap: 4px; } }
 
 /* ---------- Principal: portrait opens from a card to full screen ---------- */
-.s-principal { position: relative; height: 230vh; margin-top: clamp(90px, 11vw, 150px); background: var(--k-ivory); }
+.s-principal { position: relative; height: 190vh; margin-top: clamp(64px, 8vw, 112px); background: var(--k-ivory); }
 .s-principal-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; align-items: center; }
 .s-principal-media { position: absolute; inset: 0; margin: 0; background: #000; clip-path: inset(var(--ci, 0%) var(--cx, 0%) var(--ci, 0%) var(--cx, 0%) round var(--cr, 0px)); }
 .s-principal-media picture, .s-principal-media img { display: block; width: 100%; height: 100%; }
@@ -320,7 +320,7 @@
 }
 
 /* ---------- FAQ ---------- */
-.s-faq { padding: clamp(90px, 11vw, 150px) 0; }
+.s-faq { padding: clamp(64px, 8vw, 112px) 0; }
 .s-faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
 .v-home9 .s-faq .v-faq { max-width: none; }
 .v-home9 .s-faq .v-faq details { border-radius: 20px; }
@@ -328,7 +328,7 @@
 
 /* ---------- Finale ---------- */
 .s-end { padding-bottom: var(--k-gap); }
-.s-end-card { text-align: center; padding: clamp(80px, 10vw, 140px) 0 clamp(60px, 7vw, 100px); }
+.s-end-card { text-align: center; padding: clamp(64px, 8vw, 112px) 0 clamp(48px, 6vw, 80px); }
 .s-end-inner { position: relative; z-index: 1; }
 .s-end .s-end-mark { width: clamp(64px, 7vw, 96px); height: auto; margin: 0 auto 28px; display: block; overflow: visible; }
 .s-end-title { font-family: var(--v-serif); font-weight: 500; font-size: clamp(40px, 5.6vw, 84px); line-height: 1; letter-spacing: -.02em; margin: 0 auto; max-width: 16ch; text-wrap: balance; }
@@ -440,3 +440,25 @@ html.lenis, html.lenis body { height: auto; }
   .v-home9 .s-nav { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 900px) { .s-principal-stage { min-height: 0; padding: 0; } }
+
+/* ---------- Plain labels (Nov 30, pass 2): no monospaced capitals, no numbering ---------- */
+.v-home9 :is(.s-channels li, .s-path-k, .s-bento-k, .s-viz-months b, .s-wf em, .s-wf-tie b, .s-sheet b, .s-folder-tab, .s-calls-note, .s-eyebrow, .s-docs b, .s-catch-time dt, .s-fc-h, .s-fc-f, .s-fc-badge, .s-panel-meta, .s-restart, .s-meter-name, .s-meter-unit, .s-meter-rows dt, .s-quote cite) { font-family: var(--v-sans); text-transform: none; letter-spacing: 0; }
+.v-home9 :is(.s-bento-k, .s-eyebrow, .s-panel-meta, .s-meter-name, .s-calls-note) { font-size: 14px; font-weight: 600; }
+.v-home9 :is(.s-docs b, .s-catch-time dt, .s-meter-rows dt, .s-meter-unit, .s-quote cite) { font-size: 13.5px; font-weight: 600; }
+.v-home9 :is(.s-viz-months b, .s-wf em, .s-sheet b, .s-folder-tab, .s-fc-h, .s-fc-f) { font-size: 12.5px; font-weight: 600; }
+.v-home9 .s-channels li { font-size: 13px; font-weight: 500; }
+.v-home9 .s-fc-f b { font-size: 24px; }
+/* phones: the statement is read, not scrubbed; step names stay visible in a scrolling row */
+@media (max-width: 900px) {
+  .s-state { height: auto; }
+  .s-state-stage { position: relative; top: 0; height: auto; padding: 72px 0; }
+  .s-w { opacity: 1 !important; }
+  .s-state-after { opacity: 1 !important; transform: none !important; }
+}
+@media (max-width: 760px) {
+  .s-tabs { display: flex; overflow-x: auto; gap: 8px; scroll-snap-type: x mandatory; scrollbar-width: none; margin-left: -20px; margin-right: -20px; padding: 0 20px 4px; }
+  .s-tabs::-webkit-scrollbar { display: none; }
+  .s-tabs li { flex: none; scroll-snap-align: start; }
+  .s-tab { width: auto; min-width: 118px; }
+  .s-tab-t { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; font-size: 14px; }
+}
