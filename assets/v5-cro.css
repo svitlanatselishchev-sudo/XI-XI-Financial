@@ -1,0 +1,58 @@
+/* v5 conversion layer (Nov 30, 2026): trust line under the hero CTA,
+   "How I work" boundary grid, launch service band, contact form.
+   Loads after v4-editorial.css. Uses the v2 tokens (--v-ink, --v-rule,
+   --v-brass-ink, --v-muted, --v-mono). */
+
+/* Hero: one plain trust line under the buttons */
+.v-trustline { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; padding: 0; list-style: none; font: 400 13px/1.6 var(--v-mono); letter-spacing: .02em; color: var(--v-muted); }
+.v-trustline li { display: inline-flex; align-items: center; gap: 8px; }
+.v-trustline li::before { content: ""; width: 6px; height: 6px; border: 1px solid var(--v-brass-ink); transform: rotate(45deg); flex: none; }
+
+/* Credentials strip: allow 5 items to wrap cleanly on tablets and phones */
+@media (max-width: 1100px) { .v-creds-row { flex-wrap: wrap; row-gap: 18px; } }
+
+/* Partner line under the service cards */
+.v-partner-line { margin: clamp(20px, 3vw, 32px) 0 0; font-size: 16px; color: var(--v-muted); }
+.v-partner-line a { color: var(--v-ink); text-underline-offset: 4px; }
+
+/* How I work: four boundary cells divided by hairlines */
+.v-rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--v-rule); margin: 0; padding: 0; list-style: none; }
+.v-rules li { padding: 24px 24px 8px 0; border-right: 1px solid var(--v-rule); margin-right: 24px; }
+.v-rules li:last-child { border-right: 0; margin-right: 0; }
+.v-rules b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; margin-bottom: 8px; color: var(--v-ink); }
+.v-rules span { color: var(--v-muted); font-size: 16px; line-height: 1.55; }
+.v-notlist { margin: clamp(28px, 4vw, 44px) 0 0; padding: 20px 0 0; border-top: 1px solid var(--v-rule); display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; font: 400 13px/1.7 var(--v-mono); color: var(--v-muted); }
+.v-notlist li::before { content: "✕"; margin-right: 8px; color: var(--v-brass-ink); }
+.v-notlist .v-notlist-label { color: var(--v-ink); }
+.v-notlist .v-notlist-label::before { content: none; }
+@media (max-width: 900px) {
+  .v-rules { grid-template-columns: 1fr 1fr; }
+  .v-rules li:nth-child(2n) { border-right: 0; margin-right: 0; }
+}
+@media (max-width: 560px) {
+  .v-rules { grid-template-columns: 1fr; }
+  .v-rules li { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--v-rule); padding: 20px 0 16px; }
+}
+
+/* Contact form */
+.v-form { display: grid; gap: 18px; max-width: 640px; }
+.v-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 640px) { .v-form-row { grid-template-columns: 1fr; } }
+.v-field { display: grid; gap: 6px; }
+.v-field label { font: 500 12px/1.4 var(--v-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--v-ink); }
+.v-field .v-opt { text-transform: none; letter-spacing: 0; color: var(--v-muted); font-weight: 400; }
+.v-field input, .v-field select, .v-field textarea {
+  width: 100%; box-sizing: border-box; font: 400 16px/1.5 "DM Sans", system-ui, sans-serif; color: var(--v-ink);
+  background: #fff; border: 1px solid #b9b1a3; border-radius: 0; padding: 12px 14px; min-height: 48px;
+}
+.v-field textarea { min-height: 150px; resize: vertical; }
+.v-field input:focus-visible, .v-field select:focus-visible, .v-field textarea:focus-visible { outline: 2px solid var(--v-brass-ink); outline-offset: 1px; border-color: var(--v-ink); }
+.v-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.v-form-note { font-size: 14px; color: var(--v-muted); margin: 0; }
+.v-form-status { margin: 0; padding: 14px 16px; border-left: 3px solid var(--v-brass-ink); background: #fff; font-size: 16px; }
+.v-form-status[hidden] { display: none; }
+.v-contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.v-contact-aside { border-top: 1px solid var(--v-rule); padding-top: 20px; }
+.v-contact-aside h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 28px; margin: 0 0 10px; }
+.v-contact-aside p { color: var(--v-muted); }
+@media (max-width: 900px) { .v-contact-grid { grid-template-columns: 1fr; } }
