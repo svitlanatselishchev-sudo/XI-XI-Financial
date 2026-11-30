@@ -525,3 +525,7 @@ html.lenis, html.lenis body { height: auto; }
   .s-catch-photo { aspect-ratio: 3 / 2; }
   .s-photo--depths::after { background: rgba(28,31,34,.84); }
 }
+
+/* Pass 5: velvet curtain hero (Nov 30) */
+.v-home9 .s-hero-bg img { object-position: 62% 40%; }
+@media (max-width: 600px) { .v-home9 .s-hero-bg img { object-position: 70% 40%; } }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 134 134" width="256" height="256">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="118">
       <stop offset="0" stop-color="#F6DFA9"/>
       <stop offset=".38" stop-color="#E3C176"/>
       <stop offset=".72" stop-color="#C9A24B"/>
