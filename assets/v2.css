@@ -389,3 +389,6 @@ a.v-card:hover, .v-card--lift:hover { transform: translateY(-5px); box-shadow: 0
 .v-dark .v-specialty { border-top-color: rgba(244,241,234,.18); color: var(--v-on-dark-muted); }
 .v-dark .v-specialty .v-link { color: var(--v-brass-soft); }
 .v-dark .v-specialty .v-link:hover { color: var(--v-on-dark); }
+
+/* Nov 30, 2026: on phones the top bar keeps only the required line; the full scope sits in the footer */
+@media (max-width: 640px) { .v-scope-more { display: none; } }
