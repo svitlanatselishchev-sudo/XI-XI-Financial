@@ -529,3 +529,33 @@ html.lenis, html.lenis body { height: auto; }
 /* Pass 5: velvet curtain hero (Nov 30) */
 .v-home9 .s-hero-bg img { object-position: 62% 40%; }
 @media (max-width: 600px) { .v-home9 .s-hero-bg img { object-position: 70% 40%; } }
+
+/* Dec 1 phone review: mark replaces the script in the hero; stronger contrast behind hero text */
+.s-hero-mark { display: block; width: clamp(64px, 6.4vw, 96px); height: auto; margin: 0 auto; filter: drop-shadow(0 6px 24px rgba(0,0,0,.45)); }
+.v-home9 .s-hero-bg::after { background:
+  radial-gradient(70% 60% at 50% 48%, rgba(10,10,10,.62) 0%, rgba(10,10,10,.38) 60%, rgba(10,10,10,0) 100%),
+  radial-gradient(120% 90% at 50% 40%, rgba(15,16,17,.2) 0%, rgba(15,16,17,.6) 70%, rgba(15,16,17,.88) 100%); }
+.v-home9 .s-lead { color: #f6f1e6; font-weight: 500; text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+.v-home9 .s-h1 { text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.v-home9 .s-channels li { background: rgba(10,10,10,.5); color: #efe8da; }
+@media (max-width: 600px) { .v-home9 .s-hero-bg::after { background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.6) 35%, rgba(10,10,10,.62) 70%, rgba(10,10,10,.85) 100%); } }
+.v-home9 .s-lead, .v-home9 .s-sub, .v-home9 .s-state-after { text-wrap: balance; }
+
+/* Dec 1: hero medallion "The Dial" (watch face set to 11:11 around the mark) */
+.s-hero-sig { position: relative; }
+.s-hero-sig::before { content: ""; position: absolute; left: 50%; top: 50%; width: clamp(260px, 28vw, 380px); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(227,193,118,.24), rgba(227,193,118,0)); pointer-events: none; z-index: -1; }
+.s-hero-sig .md { display: block; width: clamp(168px, 17vw, 236px); height: auto; margin: 0 auto; overflow: visible; filter: drop-shadow(0 0 28px rgba(227,193,118,.32)) drop-shadow(0 14px 30px rgba(0,0,0,.55)); }
+.md-hh, .md-mh { transform-origin: 120px 120px; transform-box: view-box; transform: rotate(var(--to)); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .s-hero-sig .md-ring { stroke-dasharray: 100; animation: md-draw 1.6s cubic-bezier(.65,0,.35,1) .2s both; }
+  .js .s-hero-sig .md-t { animation: md-tick .5s ease both; animation-delay: calc(.5s + var(--i) * 18ms); }
+  .js .s-hero-sig .md-hh { animation: md-hand 2.2s cubic-bezier(.22,1,.36,1) .9s both; }
+  .js .s-hero-sig .md-mh { animation: md-hand 2.6s cubic-bezier(.22,1,.36,1) .9s both; }
+  .js .s-hero-sig .md-hot { animation: md-tick .5s ease both, md-glow 3.2s ease-in-out 3.4s infinite; animation-delay: calc(.5s + var(--i) * 18ms), 3.4s; }
+  .js .s-hero-sig::before { animation: md-halo 6s ease-in-out 2s infinite; }
+}
+@keyframes md-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes md-tick { from { opacity: 0; } to { opacity: 1; } }
+@keyframes md-hand { from { transform: rotate(-90deg); } to { transform: rotate(var(--to)); } }
+@keyframes md-glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes md-halo { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
