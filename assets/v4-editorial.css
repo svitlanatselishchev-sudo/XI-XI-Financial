@@ -147,3 +147,16 @@
 /* Year-End Books Cleanup note under the home hero buttons */
 .v-season{margin-top:22px;padding-left:12px;border-left:2px solid var(--v-brass,#b38d5a);font-size:15px;line-height:1.5;color:var(--v-ink)}
 .v-season a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+
+/* v8: new 11:11 column mark (Nov 30). The mark stands alone; the signature is used separately. */
+.v-brand--mark { display: inline-flex; align-items: center; text-decoration: none; line-height: 0; padding: 4px 0; }
+.v-brand--mark .v-mark { display: block; width: 40px; height: auto; overflow: visible; transform-origin: 50% 50%; will-change: transform; }
+.v-footer .v-brand--mark .v-mark { width: 52px; }
+.v-mark.v-cta-mark { display: block; width: 72px; height: auto; margin: 0 auto 22px; overflow: visible; }
+.v-brand--mark:focus-visible { outline: 2px solid var(--v-brass-ink, #8a6a2f); outline-offset: 6px; border-radius: 6px; }
+@media (max-width: 420px) { .v-header .v-brand--mark .v-mark { width: 34px; } }
+
+/* Smooth page-to-page transitions where the browser supports them. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
