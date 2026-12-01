@@ -529,3 +529,14 @@ html.lenis, html.lenis body { height: auto; }
 /* Pass 5: velvet curtain hero (Nov 30) */
 .v-home9 .s-hero-bg img { object-position: 62% 40%; }
 @media (max-width: 600px) { .v-home9 .s-hero-bg img { object-position: 70% 40%; } }
+
+/* Dec 1 phone review: mark replaces the script in the hero; stronger contrast behind hero text */
+.s-hero-mark { display: block; width: clamp(64px, 6.4vw, 96px); height: auto; margin: 0 auto; filter: drop-shadow(0 6px 24px rgba(0,0,0,.45)); }
+.v-home9 .s-hero-bg::after { background:
+  radial-gradient(70% 60% at 50% 48%, rgba(10,10,10,.62) 0%, rgba(10,10,10,.38) 60%, rgba(10,10,10,0) 100%),
+  radial-gradient(120% 90% at 50% 40%, rgba(15,16,17,.2) 0%, rgba(15,16,17,.6) 70%, rgba(15,16,17,.88) 100%); }
+.v-home9 .s-lead { color: #f6f1e6; font-weight: 500; text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+.v-home9 .s-h1 { text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.v-home9 .s-channels li { background: rgba(10,10,10,.5); color: #efe8da; }
+@media (max-width: 600px) { .v-home9 .s-hero-bg::after { background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.6) 35%, rgba(10,10,10,.62) 70%, rgba(10,10,10,.85) 100%); } }
+.v-home9 .s-lead, .v-home9 .s-sub, .v-home9 .s-state-after { text-wrap: balance; }
