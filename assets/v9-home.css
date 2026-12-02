@@ -621,3 +621,12 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes md-turn { to { transform: rotate(360deg); } }
 @keyframes md-bar { from { transform: translateY(var(--dy)); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
 @keyframes md-ripple { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1); } 10% { opacity: .7; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); } }
+
+/* Dec 2: halved home. Four steps, all visible as a row on every width. */
+.s-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .s-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; overflow: visible; margin-left: 0; margin-right: 0; padding: 0 0 4px; }
+  .s-tab { min-width: 0; }
+  .s-tab-t { font-size: 13.5px; line-height: 1.3; white-space: normal; }
+  .s-process { padding-bottom: 8px; }
+}

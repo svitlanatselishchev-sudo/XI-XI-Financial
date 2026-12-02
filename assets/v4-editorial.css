@@ -160,3 +160,10 @@
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Dec 2: readable inner pages. One sans family for labels (no monospaced uppercase), 13px minimum, 44px taps. */
+.v-body { --v-mono: var(--v-sans); }
+.v-scope b, .v-editorial .v-hero-facts li { text-transform: none; letter-spacing: .01em; font-size: 14px; }
+.v-dock p span { font-size: 13px; }
+.v-header .v-brand { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; }
+.v-hero-actions .v-link { min-height: 44px; display: inline-flex; align-items: center; }
