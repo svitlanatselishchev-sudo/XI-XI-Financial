@@ -104,7 +104,16 @@
     }, { threshold: .16, rootMargin: '0px 0px -6% 0px' });
     $$('[data-in]').forEach(function (el) { io.observe(el); });
 
-    /* light on the velvet follows the pointer */
+    /* the dial tilts toward the pointer */
+    var md = $('.s-hero-sig .md');
+    if (fine && hero && md) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = md.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+        md.style.setProperty('--ty', (dx * 28).toFixed(2) + 'deg'); md.style.setProperty('--tx', (dy * -24).toFixed(2) + 'deg');
+      });
+      hero.addEventListener('pointerleave', function () { md.style.setProperty('--tx', '0deg'); md.style.setProperty('--ty', '0deg'); });
+    }
+    /* warm light follows the pointer */
     var light = $('.s-hero-light');
     if (fine && hero && light) hero.addEventListener('pointermove', function (e) {
       var r = hero.getBoundingClientRect();

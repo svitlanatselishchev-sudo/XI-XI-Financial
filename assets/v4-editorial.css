@@ -160,3 +160,32 @@
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Dec 2: readable inner pages. One sans family for labels (no monospaced uppercase), 13px minimum, 44px taps. */
+.v-body { --v-mono: var(--v-sans); }
+.v-scope b, .v-editorial .v-hero-facts li { text-transform: none; letter-spacing: .01em; font-size: 14px; }
+.v-dock p span { font-size: 13px; }
+.v-header .v-brand { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; }
+.v-hero-actions .v-link { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Dec 2 (v6): Onyx & Champagne on inner pages, matching the home page. */
+.v-body.v-editorial {
+  --v-char: #151413; --v-char-2: #1f1d1b; --v-char-3: #2a2825; --v-ink: #151413;
+  --v-alab: #f6f4ef; --v-alab-2: #ece8e0; --v-paper: #f6f4ef; --v-card: #fffefb;
+  --v-brass: #b8914e; --v-brass-soft: #e2c78e; --v-brass-ink: #7a5a2e;
+  --v-line: #e5dfd4; --v-rule: #e5dfd4; --v-muted: #57524b; --v-on-dark-muted: #cfc9be;
+  --v-champ: linear-gradient(135deg, #f4e4bb 0%, #dfc283 46%, #c29b56 100%);
+}
+.v-editorial .v-btn { border-radius: 999px; }
+.v-editorial .v-btn--brass { background: var(--v-ink); color: #f6f4ef; box-shadow: 0 10px 26px -14px rgba(21,20,19,.6); }
+.v-editorial .v-btn--brass:hover { background: var(--v-char-3); }
+.v-editorial .v-cta .v-btn--brass, .v-editorial .v-dark .v-btn--brass, .v-dock .v-btn--brass { background: var(--v-champ); color: #14120f; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 10px 28px -10px rgba(194,155,86,.55); }
+.v-editorial .v-cta { background: radial-gradient(90% 70% at 50% 0%, #2a2620 0%, #151413 45%, #0b0b0a 100%); }
+.v-editorial .v-card, .v-editorial .v-depth-card, .v-editorial .v-faq details, .v-editorial .v-anchor-nav a { border-radius: 18px; }
+.v-editorial .v-card, .v-editorial .v-depth-card { background: var(--v-card); border-color: rgba(21,20,19,.07); box-shadow: 0 18px 40px -26px rgba(21,20,19,.18); }
+.v-editorial .v-card--dark, .v-editorial .v-depth-card--feature { background: radial-gradient(120% 90% at 100% 0%, #2a2620 0%, #151413 55%, #0b0b0a 100%); }
+.v-editorial .v-anchor-nav a { border-radius: 999px; }
+.v-editorial .v-meter span { background: var(--v-champ); }
+.v-body .v-footer { background: #0f0e0d; }
+.v-body .v-scopebar { background: #151413; }
+.v-goldpool h2 .v-mono { color: #151413 !important; font-family: var(--v-serif); font-variant-numeric: lining-nums; }
