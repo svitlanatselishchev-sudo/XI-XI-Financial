@@ -703,3 +703,6 @@ html.lenis, html.lenis body { height: auto; }
 .s-wf--neg i { background: linear-gradient(180deg, #efe3c8, #dcc9a2); }
 .s-wf--net i { background: var(--k-champ); }
 .s-wf--bank i { background: transparent; border: 1.5px dashed var(--k-brass); }
+
+/* Dec 3: two-paragraph bio */
+.s-principal-copy > p + p:not(.s-principal-name) { margin-top: 14px; }
