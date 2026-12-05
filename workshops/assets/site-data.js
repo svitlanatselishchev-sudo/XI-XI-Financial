@@ -34,6 +34,11 @@ window.SITE1111 = {
     p10: { ua: { status: "open", date: "", time: "", link: "https://buy.stripe.com/9B628q7TP6UoeGS0siaR208" }, en: { status: "open", date: "", time: "", link: "https://buy.stripe.com/9B628q7TP6UoeGS0siaR208" } },
     p11: { ua: { status: "open", date: "", time: "", link: "https://buy.stripe.com/4gM5kCgql1A48iucb0aR20a" }, en: { status: "open", date: "", time: "", link: "https://buy.stripe.com/4gM5kCgql1A48iucb0aR20a" } },
     series: { ua: { status: "open", date: "", time: "", link: "https://buy.stripe.com/28E8wO3Dz3IcdCOej8aR20b" }, en: { status: "open", date: "", time: "", link: "https://buy.stripe.com/28E8wO3Dz3IcdCOej8aR20b" } },
+    // n1-n4: new workshops (Dec 2026, from the UABIN one-pager). Add a Stripe link and set status "open" to start registration.
+    n1: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
+    n2: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
+    n3: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
+    n4: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
     i1: { ua: { status: "open", date: "", time: "", link: "https://buy.stripe.com/5kQ7sKde94MggP07UKaR20c", price: 125 }, en: { status: "open", date: "", time: "", link: "https://buy.stripe.com/5kQ7sKde94MggP07UKaR20c", price: 125 } },
     i2: { ua: { status: "open", date: "", time: "", link: "https://buy.stripe.com/aFa6oG2zv92w8iucb0aR20d", price: 125 }, en: { status: "open", date: "", time: "", link: "https://buy.stripe.com/aFa6oG2zv92w8iucb0aR20d", price: 125 } },
   }
