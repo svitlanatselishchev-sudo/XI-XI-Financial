@@ -204,3 +204,53 @@
 .v-cine-page .p-list li::before { width: 14px; height: 1px; margin-top: .8em; border-radius: 0; background: #b08d57; }
 /* Side panels and copy box: square corners */
 .v-cine-page .p-side, .v-cine-page .p-copy, .v-cine-page .p-dl, .v-cine-page .p-wb { border-radius: 4px; }
+
+/* ---------- Dec 6 (later): the gold medallion logo returns to the hero ---------- */
+.v-cine .c-hero-copy .s-hero-sig { margin: 0 0 clamp(18px, 2.4vw, 28px); width: max-content; }
+.v-cine .c-hero-copy .s-hero-sig .md { width: clamp(120px, 11vw, 168px); margin: 0; }
+.v-cine .c-hero-copy .s-hero-sig::before { width: 170%; animation: none !important; opacity: .7; }
+@media (max-width: 700px) {
+  .v-cine .c-hero-copy .s-hero-sig .md { width: 104px; }
+  .v-cine .c-hero-copy .s-hero-sig { margin-bottom: 16px; }
+}
+
+/* ---------- Phones: film band on top, logo and copy centered below (no empty black) ---------- */
+@media (max-width: 700px) {
+  .v-cine .c-hero-card { display: block; min-height: 0; position: relative; isolation: isolate; text-align: center; }
+  .c-hero-media { position: relative; inset: auto; z-index: 0; width: 100%; height: 52svh; min-height: 300px; max-height: 460px; background-position: 64% 58%; }
+  .c-hero-video { object-position: 64% 58%; }
+  .c-hero-media::after { background: linear-gradient(180deg, rgba(11,11,10,.55) 0%, rgba(11,11,10,0) 28%, rgba(11,11,10,0) 55%, #0b0b0a 100%) !important; }
+  .c-hero-copy { position: relative; z-index: 1; margin-top: -64px; padding: 0 20px 44px; }
+  .v-cine .c-hero-copy .s-hero-sig { margin: 0 auto 18px; }
+  .v-cine .c-hero-copy .s-hero-sig .md { width: 112px; margin: 0 auto; }
+  .c-hero-k { font-size: 14px; margin-bottom: 12px; }
+  .c-h1 { font-size: clamp(42px, 12.4vw, 56px); }
+  .c-lead { margin-left: auto; margin-right: auto; max-width: 32ch; }
+  .v-cine .c-hero .s-actions { justify-content: center; }
+}
+
+/* ---------- Phones: calmer, more ordered layout (Dec 6, Lana: "mobile still chaotic") ---------- */
+/* Workshops: "Registration soon" is a quiet outline, never a gold button */
+.v-cine-page .w-buy.is-soon, .v-cine-page .w-buy[aria-disabled="true"] { background: transparent !important; border: 1px solid rgba(21,20,19,.22) !important; color: #57524b !important; }
+@media (max-width: 900px) {
+  /* One booking button in the header instead of a floating bar over the text */
+  .v-cine-page .v-dock, .v-cine .v-dock { display: none !important; }
+  .v-cine-page .v-header .v-btn { display: inline-flex; min-height: 40px; padding: 0 16px; font-size: 14px; margin-left: auto; margin-right: 8px; }
+  /* Referral steps: no empty indent left over from the old icons */
+  .v-cine-page .v-steps:not(.v-steps--v) .v-step { grid-template-columns: 1fr; }
+  .v-cine-page .v-steps:not(.v-steps--v) .v-step > * { grid-column: 1; }
+}
+@media (max-width: 700px) {
+  /* Hero facts: a short stacked list, no broken divider lines */
+  .v-cine-page .v-hero-facts { display: grid; gap: 2px; }
+  .v-cine-page .v-hero-facts li { border: 0 !important; margin: 0 !important; padding: 0 !important; font-size: 13.5px; }
+  /* Workshop cards: compact button on the left, the outline link under it */
+  .v-cine-page .w-card { padding: 22px 0 10px; }
+  .v-cine-page .w-card .w-acts { flex-direction: row; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+  .v-cine-page .w-card .w-acts .v-btn { width: auto; min-width: 0; min-height: 44px; padding: 0 20px; font-size: 15px; }
+  .v-cine-page .w-more { margin-top: 4px; }
+  .v-cine-page .w-sub { font-size: 15.5px; }
+  /* Section spacing a little tighter so pages read as one flow */
+  .v-cine-page .v-section { padding-top: 56px; padding-bottom: 56px; }
+  .v-cine-page .v-head { margin-bottom: 24px; }
+}
