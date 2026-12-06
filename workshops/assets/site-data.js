@@ -7,22 +7,15 @@
      date:   text shown on the page, e.g. "Середа, 11 листопада"
      time:   text shown on the page, e.g. "11:00 ET"
      link:   PAID  = Stripe payment link (https://buy.stripe.com/...)
-             FREE  = Google Form link (https://forms.gle/...)
+             (free public workshops were removed Dec 6: free workshops are for nonprofits, on request)
    Individual sessions (i1, i2) also take  price: 125   (a number, no $).
    Nothing else on the site needs to change.
    ============================================================ */
 window.SITE1111 = {
   announce: "https://instagram.com/xixistrategy",
   events: {
-    f1: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
-    f2: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
-    f3: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
-    f4: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
-    f5: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
-    f6: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "soon", date: "", time: "", link: "" } },
-    m1: { ua: { status: "soon", date: "", time: "", link: "" }, en: { status: "open", date: "Saturday, November 28, 2026", time: "11:00 ET", link: "https://www.eventbrite.com/e/where-to-start-when-you-have-no-resources-tickets-2004248054885" } },
     // P1: Nov 11 (UA) and Nov 21 (EN) sessions have taken place. Set status "open" and a new date to reopen.
-    p1: { ua: { status: "soon", date: "Нова дата скоро", time: "11:00 ET", link: "https://buy.stripe.com/3cIfZgeidceIfKW5MCaR200" }, en: { status: "soon", date: "New date coming soon", time: "11:00 ET", link: "https://buy.stripe.com/aFa7sK1vrceIgP0ej8aR20e" } },
+    p1: { ua: { status: "soon", date: "", time: "", link: "https://buy.stripe.com/3cIfZgeidceIfKW5MCaR200" }, en: { status: "soon", date: "", time: "", link: "https://buy.stripe.com/aFa7sK1vrceIgP0ej8aR20e" } },
     p2: { ua: { status: "open", date: "", time: "", link: "https://buy.stripe.com/28E9ASb61baE9mya2SaR201" }, en: { status: "open", date: "", time: "", link: "https://buy.stripe.com/28E9ASb61baE9mya2SaR201" } },
     p3: { ua: { status: "open", date: "", time: "", link: "https://buy.stripe.com/8x28wOgql0w0eGScb0aR202" }, en: { status: "open", date: "", time: "", link: "https://buy.stripe.com/8x28wOgql0w0eGScb0aR202" } },
     p4: { ua: { status: "open", date: "", time: "", link: "https://buy.stripe.com/dRm5kCeidguY0Q21wmaR203" }, en: { status: "open", date: "", time: "", link: "https://buy.stripe.com/dRm5kCeidguY0Q21wmaR203" } },
