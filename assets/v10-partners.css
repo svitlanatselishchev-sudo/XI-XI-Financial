@@ -31,6 +31,8 @@
 /* Two-column partner block */
 .p-split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
 @media (max-width: 900px) { .p-split { grid-template-columns: 1fr; gap: 28px; } }
+.p-split > *, .p-sample > * { min-width: 0; }
+.p-copy blockquote { overflow-wrap: anywhere; }
 .p-side { background: #151413; color: #f6f4ef; border-radius: 22px; padding: 30px; }
 .p-side h3 { font: 500 28px/1.15 "Cormorant Garamond", Georgia, serif; color: #fff; margin: 0 0 8px; }
 .p-side p { color: #cfc9be; font-size: 15px; line-height: 1.55; margin: 0 0 20px; }
