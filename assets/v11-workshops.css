@@ -91,3 +91,11 @@
 /* Language spans must not pick up generic span rules from the base layers */
 .w-page .v-wm small span, .w-page .v-brand small span { font: inherit; letter-spacing: inherit; }
 .w-steps b span, .w-steps li > span span { font: inherit; color: inherit; }
+
+/* Phones: keep "How it works" short so the first workshops show sooner */
+@media (max-width: 600px) {
+  .w-board { padding: 22px !important; }
+  .w-steps li { padding: 10px 0; }
+  .w-steps li > span { display: none; }
+  .w-steps b { font-size: 20px; }
+}
