@@ -9,7 +9,9 @@
   function load() {
     if (loaded) return;
     loaded = true;
-    v.src = v.getAttribute('data-src');
+    var src = v.getAttribute('data-src') || '';
+    if (!/^assets\/[a-z0-9-]+\.mp4$/.test(src)) return; /* only our own video files */
+    v.setAttribute('src', new URL(src, document.baseURI).href);
     v.load();
   }
   v.addEventListener('playing', function () { v.classList.add('is-playing'); });
