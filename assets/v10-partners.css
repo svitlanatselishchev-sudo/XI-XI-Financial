@@ -82,3 +82,10 @@
 .p-side .v-btn { background: var(--v-champ, linear-gradient(135deg, #f4e4bb 0%, #dfc283 46%, #c29b56 100%)); color: #0b0b0a; border-color: transparent; }
 .p-side .v-btn:hover { filter: brightness(1.05); }
 .p-sample .v-head { margin-bottom: 14px; }
+
+/* Dec 6: older pages follow the sitewide rule: sentence-case labels, no spaced capitals */
+body.v-legacy .eyebrow, body.v-legacy .tag, body.v-legacy .h-eyebrow, body.v-legacy .h-tag,
+body.v-legacy .button, body.v-legacy .link, body.v-legacy .back-link, body.v-legacy main a span, body.v-legacy .page a span {
+  text-transform: none !important; letter-spacing: .01em !important;
+}
+body.v-legacy .eyebrow, body.v-legacy .h-eyebrow, body.v-legacy .tag, body.v-legacy .h-tag { font-size: 14px !important; }
