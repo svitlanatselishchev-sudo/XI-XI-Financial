@@ -16,4 +16,11 @@ Static marketing site for 11:11 Strategy (Palm City, FL), published with GitHub 
 - Worksheet launch prices on `worksheets.html` run through Nov 19, 2026; update prices and the Product markup afterwards.
 
 ## Analytics
-GoatCounter (privacy-friendly). Click events use `data-goatcounter-click`: `book-call`, `call-phone`, `email-click`, `instagram`, `etsy-*`, `stripe-*`, `form-submit-*`.
+GoatCounter (privacy-friendly), plus Google Analytics 4 in `assets/ga4.js`, which stays off until a G- Measurement ID is pasted on its `GA_ID` line. `booked.html` is the cal.com "Redirect on booking" page and sends `booking_confirmed`.
+
+## Search (SEO)
+- Every indexable page has a title under about 65 characters, a description under 160, Open Graph and Twitter tags, and JSON-LD (ProfessionalService `#firm`, Person `#lana`, breadcrumbs). Keep the `#firm` and `#lana` blocks identical across pages.
+- Footer links to `martin-county.html` (local page) and `ecommerce-reconciliation.html` (payout guide) keep them crawlable. Do not remove them without another inbound link.
+- `sitemap.xml` lists only indexable pages. Utility pages (`tools`, `intake`, `booked`, thank-you pages) are noindex.
+
+GoatCounter: Click events use `data-goatcounter-click`: `book-call`, `call-phone`, `email-click`, `instagram`, `etsy-*`, `stripe-*`, `form-submit-*`.
