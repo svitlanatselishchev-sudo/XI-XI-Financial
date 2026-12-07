@@ -433,3 +433,9 @@ html .v-ivory .v-kicker { letter-spacing: 0; font-size: 14px; }
 .v-dust-bg img { object-fit: cover; object-position: 70% 60%; opacity: .9; }
 .v-dust-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 50%, rgba(5,5,5,.55), rgba(5,5,5,0) 100%); }
 @media (max-width: 600px) { .v-dust-bg img { object-position: 78% 70%; } }
+
+/* Footer social icons (Dec 7) */
+.v-footer ul.v-social { display: flex; gap: 14px; margin-top: 4px; }
+.v-footer .v-social a { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px solid rgba(227, 193, 118, .35); border-radius: 50%; color: var(--v-brass-soft); opacity: .9; transition: border-color .2s, opacity .2s; }
+.v-footer .v-social a:hover, .v-footer .v-social a:focus-visible { opacity: 1; border-color: var(--v-brass-soft); }
+.v-footer .v-social svg { width: 18px; height: 18px; }
