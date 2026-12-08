@@ -706,3 +706,17 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Dec 3: two-paragraph bio */
 .s-principal-copy > p + p:not(.s-principal-name) { margin-top: 14px; }
+
+/* ---------- Principal portrait, ivory suit (Dec 8): Lana on the left, copy on the right ---------- */
+@media (min-width: 901px) {
+  .s-principal--right .s-principal-media img { object-position: 53% 0%; transform-origin: 35% 35%; }
+  .s-principal--right .s-principal-media::after { background: linear-gradient(270deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 36%, rgba(0,0,0,0) 56%); }
+  .s-principal--right .s-principal-copy > * { margin-left: auto; }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  .s-principal--right .s-principal-media::after { background: linear-gradient(270deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.82) 46%, rgba(0,0,0,.4) 55%, rgba(0,0,0,0) 61%); }
+}
+@media (max-width: 900px) {
+  .s-principal--right .s-principal-media { width: 100%; }
+  .s-principal--right .s-principal-media img { object-position: 50% 0%; }
+}
